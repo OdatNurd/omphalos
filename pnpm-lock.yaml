@@ -280,9 +280,6 @@ importers:
       adm-zip:
         specifier: ^0.6.0
         version: 0.6.0
-      alpinejs:
-        specifier: ^3.17.3
-        version: 3.17.3
       compression:
         specifier: ^1.8.1
         version: 1.8.1(supports-color@10.2.2)
@@ -335,6 +332,9 @@ importers:
       '@axel669/rollup-dollar-path':
         specifier: ^0.1.0
         version: 0.1.0
+      '@fortawesome/fontawesome-free':
+        specifier: ^7.3.1
+        version: 7.3.1
       '@odatnurd/omphalos-common':
         specifier: workspace:*
         version: link:../common
@@ -350,12 +350,18 @@ importers:
       '@tailwindcss/typography':
         specifier: ^0.5.20
         version: 0.5.20(tailwindcss@4.3.3)
+      alpinejs:
+        specifier: ^3.17.3
+        version: 3.17.3
       concurrently:
         specifier: ^10.0.5
         version: 10.0.5
       daisyui:
         specifier: ^5.7.16
         version: 5.7.16
+      gridstack:
+        specifier: ^13.3.0
+        version: 13.3.0
       postcss:
         specifier: ^8.5.16
         version: 8.5.16
@@ -826,6 +832,10 @@ packages:
 
   '@expressive-code/plugin-text-markers@0.44.0':
     resolution: {integrity: sha512-0/m3A5b+lz2upyNq+wzZ1S69HRoJmyFs5LsR42lVZ9pmGRlBiSBYQpvqlji4DBj1+Riamxc0AvcCr5kuzOQeWA==}
+
+  '@fortawesome/fontawesome-free@7.3.1':
+    resolution: {integrity: sha512-wmglKKPDIkgV3aWlZzWECCPoGIkYCulzBwxG9+w7rc5BGapZ6cPMpoPOT8k36J0Ni7PPX6c/rsoMWfS4d1MUMg==}
+    engines: {node: '>=6'}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -2595,6 +2605,9 @@ packages:
 
   graceful-fs@4.2.11:
     resolution: {integrity: sha512-RbJ5/jmFcNNCcDV5o9eTnBLJ/HszWV0P73bc+Ff4nS/rJj+YaS6IGyiOL0VoBYX+l1Wrl3k63h/KrH+nhJ0XvQ==}
+
+  gridstack@13.3.0:
+    resolution: {integrity: sha512-1tqFd3/hb3CSOJWFG8aFleCGWT6Gqx/hnjRT78ocnixp0XPk5Aa6Uxkm0qn9VHFwLrEdOFb+ZXtQZT+a/IdS3g==}
 
   h3@1.15.11:
     resolution: {integrity: sha512-L3THSe2MPeBwgIZVSH5zLdBBU90TOxarvhK9d04IDY2AmVS8j2Jz2LIWtwsGOU3lu2I5jCN7FNvVfY2+XyF+mg==}
@@ -4808,6 +4821,8 @@ snapshots:
     dependencies:
       '@expressive-code/core': 0.44.0
 
+  '@fortawesome/fontawesome-free@7.3.1': {}
+
   '@img/colour@1.1.0': {}
 
   '@img/sharp-darwin-arm64@0.34.5':
@@ -6506,6 +6521,8 @@ snapshots:
   gopd@1.2.0: {}
 
   graceful-fs@4.2.11: {}
+
+  gridstack@13.3.0: {}
 
   h3@1.15.11:
     dependencies:
