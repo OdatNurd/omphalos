@@ -42,8 +42,8 @@
   <NavBar {workspaces} />
 
   <div class="flex flex-1 w-full overflow-hidden p-0 m-0">
-    <div class="bg-base-100 h-full w-full m-0 p-0">
-      <div class="w-full text-base-content m-0">
+    <div class="bg-base-100 flex flex-col h-full w-full m-0 p-0">
+      <div class="flex-1 min-h-0 w-full text-base-content m-0">
         <Router {routes} />
       </div>
     </div>

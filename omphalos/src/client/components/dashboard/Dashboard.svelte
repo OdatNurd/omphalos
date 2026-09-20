@@ -52,10 +52,6 @@
       margin: 4,
       resizable: { handles: 'e,se,s,sw,w'},
       draggable: { handle: '.grid-stack-item-title', appendTo: 'body' },
-
-      // When this is false, when the window gets narrower than minW, the
-      // layout will change to a single column.
-      disableOneColumnMode: false,
     });
 
     // For debugging purposes, add the grid to the window while in developer
@@ -84,10 +80,18 @@
   });
 </script>
 
-<div class="grid-holder h-full w-full overflow-y-auto overflow-x-hidden pb-12">
+<div class="h-full w-full overflow-y-auto overflow-x-hidden">
   <div class="grid-stack">
     {#each panels.list as panel (panel.name)}
       <DashboardPanel onupdate={saveLayout} {...panel} {blocked} {grid} />
     {/each}
   </div>
 </div>
+
+<style>
+  :global(.grid-stack-placeholder > .placeholder-content) {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border: 2px dashed rgba(255, 255, 255, 0.25) !important;
+    border-radius: 0.5rem !important;
+  }
+</style>
