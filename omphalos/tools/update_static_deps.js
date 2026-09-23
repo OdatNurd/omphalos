@@ -35,14 +35,14 @@ const copyTasks = [
     dest: 'gridstack/gridstack.min.css'
   },
 
-  // Font Awesome
+  // Tabler Icons (Outline Only)
   {
-    src: '@fortawesome/fontawesome-free/css/all.min.css',
-    dest: 'fontawesome/css/all.min.css'
+    src: '@tabler/icons-webfont/dist/tabler-icons.min.css',
+    dest: 'tabler/tabler-icons.min.css'
   },
   {
-    src: '@fortawesome/fontawesome-free/webfonts',
-    dest: 'fontawesome/webfonts'
+    src: '@tabler/icons-webfont/dist/fonts/tabler-icons.woff2',
+    dest: 'tabler/fonts/tabler-icons.woff2'
   },
 
   // Alpine.js (Core)

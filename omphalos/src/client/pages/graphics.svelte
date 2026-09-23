@@ -124,7 +124,7 @@
           {#snippet actions()}
             <div class="tooltip tooltip-left" data-tip="Reload all graphics in this bundle">
               <button onclick={(e) => { e.stopPropagation(); reloadGraphic(bundle.name); }} class="btn btn-circle btn-xs btn-primary" aria-label="Reload All Graphics">
-                <Icon name={'rotate-right'} size="0.75rem" />
+                <Icon name={'reload'} size="0.75rem" />
               </button>
             </div>
           {/snippet}
@@ -143,13 +143,13 @@
               <div class="flex ml-2">
                 <div class="tooltip tooltip-left" data-tip="Copy URL">
                   <button onclick={(e) => { e.stopPropagation(); copyUrl(bundle, graphic); }} class="btn btn-circle btn-primary ml-1" aria-label="Copy URL">
-                    <Icon name={'chain'} size="1rem" />
+                    <Icon name={'link'} size="1rem" />
                   </button>
                 </div>
 
                 <div class="tooltip tooltip-left" data-tip="Reload this graphic">
                   <button onclick={(e) => { e.stopPropagation(); reloadGraphic(bundle.name, graphic.name); }} class="btn btn-circle btn-primary ml-1" aria-label="Reload this graphic">
-                    <Icon name={'rotate-right'} size="1rem" />
+                    <Icon name={'reload'} size="1rem" />
                   </button>
                 </div>
               </div>

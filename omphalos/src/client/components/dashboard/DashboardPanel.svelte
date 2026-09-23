@@ -143,26 +143,26 @@
         {#if window.omphalos.config.developerMode}
           <div class="tooltip tooltip-left" data-tip="Reload">
             <button onclick={reload} class="btn btn-circle btn-xs {btnState(count)}" aria-label="Reload Panel">
-              <Icon name={'rotate-right'} size="0.75rem" />
+              <Icon name={'reload'} size="0.75rem" />
             </button>
           </div>
         {/if}
 
         <div class="tooltip tooltip-left" data-tip="Open">
           <a target="_blank" rel="nofollow noreferrer" href={`/bundles/${bundle}/panels/${content}`} class="btn btn-xs btn-circle {btnState(count)}" aria-label="Open In New Tab">
-            <Icon name={'up-right-from-square'} size="0.75rem" />
+            <Icon name={'external-link'} size="0.75rem" />
           </a>
         </div>
 
         <div class="tooltip tooltip-left" data-tip={locked ? 'Unpin' : 'Pin'}>
           <button onclick={pin} class="btn btn-xs btn-circle {btnState(count)}" aria-label="Pin/Unpin this panel">
-            <Icon name={locked ? 'circle' : 'thumbtack'} size="0.75rem" />
+            <Icon name={locked ? 'circle' : 'pin'} size="0.75rem" />
           </button>
         </div>
 
         <div class="tooltip tooltip-left" data-tip={noMove ? 'Unlock' : 'Lock'}>
           <button onclick={lock} class="btn btn-xs btn-circle {btnState(count)}" aria-label="Pin/Unpin this panel">
-            <Icon name={noMove ? 'lock' : 'lock-open'} size="0.75rem" />
+            <Icon name={noMove ? 'lock' : 'lock-open-2'} size="0.75rem" />
           </button>
         </div>
       </div>

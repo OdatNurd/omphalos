@@ -34,7 +34,7 @@
 >
   <div class="flex items-center gap-2">
     {#if toggleable === true}
-      <Icon name={collapsed === true ? 'caret-right:solid' : 'caret-down:solid'} size="1.25rem" />
+      <Icon name={collapsed === true ? 'chevron-right' : 'chevron-down'} size="1.25rem" />
     {/if}
     <span class="text-xl">{title}</span>
   </div>

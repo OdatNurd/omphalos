@@ -51,10 +51,10 @@
   "devDependencies": {
     "@axel669/rollup-copy-static": "^0.2.0",
     "@axel669/rollup-dollar-path": "^0.1.0",
-    "@fortawesome/fontawesome-free": "^7.3.1",
     "@odatnurd/omphalos-common": "workspace:*",
     "@rollup/plugin-commonjs": "^29.0.3",
     "@rollup/plugin-node-resolve": "^15.3.1",
+    "@tabler/icons-webfont": "^3.48.0",
     "@tailwindcss/postcss": "^4.3.3",
     "@tailwindcss/typography": "^0.5.20",
     "alpinejs": "^3.17.3",

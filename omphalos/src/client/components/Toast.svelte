@@ -5,11 +5,11 @@
   let { id, type, message } = $props();
 
   const style = {
-    "message": ["",              "circle-check:solid"],
-    "error":   ["alert-error",   "circle-xmark:regular"],
-    "warning": ["alert-warning", "triangle-exclamation:solid"],
-    "info":    ["alert-info",    "circle-info:solid"],
-    "success": ["alert-success", "circle-check:regular"],
+    "message": ["",              "message"],
+    "error":   ["alert-error",   "circle-x"],
+    "warning": ["alert-warning", "alert-triangle"],
+    "info":    ["alert-info",    "info-circle"],
+    "success": ["alert-success", "circle-check"],
   }
 </script>
 
@@ -23,6 +23,6 @@
     class="btn btn-ghost btn-xs btn-circle absolute top-2 right-2 text-inherit hover:bg-black/20"
     aria-label="Dismiss"
   >
-    <Icon name="xmark:solid" size="1rem" />
+    <Icon name="x" size="1rem" />
   </button>
 </div>

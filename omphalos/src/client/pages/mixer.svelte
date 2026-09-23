@@ -265,7 +265,7 @@
       {#if isFirefox === true}
         <div class="alert alert-warning shadow-lg m-4 w-auto">
           <div>
-            <Icon name="triangle-exclamation:solid" size="1.5rem" />
+            <Icon name="alert-triangle" size="1.5rem" />
             <span>Firefox has poor support for selecting audio output devices. It is strongly recommended to use the OBS Overlay for sound playback instead.</span>
           </div>
         </div>
@@ -324,7 +324,7 @@
                 </div>
                 <div class="tooltip tooltip-left" data-tip="Play this sound">
                   <button onclick={() => playRemote(bundle.name, sound.name)} class="btn btn-circle btn-primary btn-sm ml-1" aria-label="Play this sound">
-                    <Icon name={'play'} size="0.75rem" />
+                    <Icon name={'player-play'} size="0.75rem" />
                   </button>
                 </div>
               </div>

@@ -353,12 +353,12 @@
               class="btn btn-ghost btn-xs btn-circle absolute top-2 right-2 text-inherit hover:bg-black/20"
               aria-label="Close"
             >
-              <Icon name="xmark:solid" size="1rem" />
+              <Icon name="x" size="1rem" />
             </button>
 
             <div class="flex flex-col items-start w-full gap-2">
               <div class="flex items-center gap-2 pr-6">
-                <Icon name="triangle-exclamation:solid" size="1.5rem" />
+                <Icon name="alert-triangle-filled" size="1.5rem" />
                 <span class="font-bold">Important: Copy your new API key now. It will not be shown again!</span>
               </div>
               <div class="flex items-center gap-2 w-full">
@@ -372,7 +372,7 @@
                     class="btn btn-sm btn-square border-none bg-black/20 text-inherit hover:bg-black/30"
                     aria-label={tokenVisible === true ? 'Hide Token' : 'Show Token'}
                   >
-                    <Icon name={tokenVisible === true ? 'eye-slash' : 'eye'} size="1rem" />
+                    <Icon name={tokenVisible === true ? 'eye-off' : 'eye'} size="1rem" />
                   </button>
                 </div>
 

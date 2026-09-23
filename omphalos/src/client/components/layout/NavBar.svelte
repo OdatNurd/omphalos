@@ -110,7 +110,7 @@
                 }
               }}
             >
-              <Icon name="grip-vertical:solid" size="0.8rem" />
+              <Icon name="grip-vertical" size="0.8rem" />
             </div>
 
             <span class="select-none">{workspace}</span>
@@ -125,26 +125,38 @@
   </div>
 
   <div class="navbar-end">
-    <div role="tablist" class="tabs tabs-border ml-4">
-      <button role="tab" class="tab tab-lg hover:text-white" aria-label="Auto Arrange Panels" onclick={() => window.dispatchEvent(new CustomEvent('dashboard:autoarrange'))}>
-        <Icon name={'table-columns'} size="1.5rem" />
+    <div role="tablist" class="tabs tabs-border ml-4 h-full">
+      <button role="tab" class="tab hover:text-white" aria-label="Auto Arrange Panels" onclick={() => window.dispatchEvent(new CustomEvent('dashboard:autoarrange'))}>
+        <div class="tooltip tooltip-bottom flex items-center h-full" data-tip="Auto Arrange Panels">
+          <Icon name={'blocks'} size="1.5rem" />
+        </div>
       </button>
 
+      <div role="separator" class="w-[1px] h-8 bg-neutral-content/30 mx-2 self-center"></div>
+
       <Tab href="/graphics" label="Open Graphics Page">
-        <Icon name={'layer-group'} size="1.5rem" />
+        <div class="tooltip tooltip-bottom flex items-center h-full" data-tip="Open Graphics Page">
+          <Icon name={'stack-2'} size="1.5rem" />
+        </div>
       </Tab>
 
-      <Tab href="/mixer" label="Open Mixer Pag">
-        <Icon name={'headphones-simple'} size="1.5rem" />
+      <Tab href="/mixer" label="Open Mixer Page">
+        <div class="tooltip tooltip-bottom flex items-center h-full" data-tip="Open Mixer Page">
+          <Icon name={'headphones'} size="1.5rem" />
+        </div>
       </Tab>
 
-      <!-- No tab; this is an external link and not an internal one -->
-      <a role="tab" target="_blank" rel="nofollow noreferrer" href={docUrl} class="tab tab-lg" aria-label="Open Documentation Site">
-        <Icon name={'book'} size="1.5rem" />
+      <!-- No tab component here; this is an external link -->
+      <a role="tab" target="_blank" rel="nofollow noreferrer" href={docUrl} class="tab" aria-label="Open Documentation Site">
+        <div class="tooltip tooltip-bottom flex items-center h-full" data-tip="Open Documentation Site">
+          <Icon name={'book'} size="1.5rem" />
+        </div>
       </a>
 
-      <Tab href="/settings" label="Open Settings Pag">
-        <Icon name={'gear'} size="1.5rem" />
+      <Tab href="/settings" label="Open Settings Page">
+        <div class="tooltip tooltip-bottom flex items-center h-full" data-tip="Open Settings Page">
+          <Icon name={'settings'} size="1.5rem" />
+        </div>
       </Tab>
     </div>
   </div>
