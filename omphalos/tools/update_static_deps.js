@@ -50,6 +50,28 @@ const copyTasks = [
     src: 'alpinejs/dist/cdn.min.js',
     dest: 'alpine/alpine.js'
   },
+
+  // Alpine.js (Official Plugins)
+  {
+    src: '@alpinejs/anchor/dist/cdn.min.js',
+    dest: 'alpine/plugins/anchor.js'
+  },
+  {
+    src: '@alpinejs/collapse/dist/cdn.min.js',
+    dest: 'alpine/plugins/collapse.js'
+  },
+  {
+    src: '@alpinejs/intersect/dist/cdn.min.js',
+    dest: 'alpine/plugins/intersect.js'
+  },
+  {
+    src: '@alpinejs/mask/dist/cdn.min.js',
+    dest: 'alpine/plugins/mask.js'
+  },
+  {
+    src: '@alpinejs/sort/dist/cdn.min.js',
+    dest: 'alpine/plugins/sort.js'
+  }
 ];
 
 

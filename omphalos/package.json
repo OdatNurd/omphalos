@@ -21,7 +21,8 @@
     "build:prod": "rollup -c",
     "dev": "concurrently --kill-others --names \"client,server\" \"pnpm build:dev\" \"pnpm start:srv\"",
     "dev:watch": "concurrently --kill-others --names \"client,server\" \"pnpm build:dev\" \"pnpm start:srv:watch\"",
-    "update-deps": "node tools/update_static_deps.js"
+    "update-deps": "node tools/update_static_deps.js",
+    "prepare": "pnpm run update-deps"
   },
   "imports": {
     "#core/*": "./src/server/*.js",
@@ -49,6 +50,11 @@
     "winston-daily-rotate-file": "^4.7.1"
   },
   "devDependencies": {
+    "@alpinejs/anchor": "^3.17.4",
+    "@alpinejs/collapse": "^3.17.4",
+    "@alpinejs/intersect": "^3.17.4",
+    "@alpinejs/mask": "^3.17.4",
+    "@alpinejs/sort": "^3.17.4",
     "@axel669/rollup-copy-static": "^0.2.0",
     "@axel669/rollup-dollar-path": "^0.1.0",
     "@odatnurd/omphalos-common": "workspace:*",

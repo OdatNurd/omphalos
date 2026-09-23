@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alpine Plugins Demo</title>
+  <style>
+    /* Styling for the x-sort list */
+    .sortable-list {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+    }
+    .sortable-item {
+      padding: 0.5rem;
+      margin-bottom: 0.25rem;
+      background: var(--omph-bg);
+      border: 1px solid var(--omph-border);
+      border-radius: var(--omph-radius);
+      cursor: grab;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .sortable-item:active {
+      cursor: grabbing;
+    }
+
+    /* Styling for x-anchor popover */
+    .popover {
+      background: var(--omph-primary);
+      color: #fff;
+      padding: 0.5rem;
+      border-radius: var(--omph-radius);
+      font-size: 0.85rem;
+      z-index: 50;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body x-data="{
+  showCollapse: false,
+  showPopover: false,
+  items: ['Camera 1', 'Camera 2', 'Gameplay', 'Chat Overlay']
+}">
+
+  <p>
+    This panel demonstrates the automated injection of official Alpine.js plugins.
+    The server detects the attributes and handles the dependency loading order.
+  </p>
+
+  <!-- x-collapse -->
+  <div class="control-group">
+    <span class="control-group-title">Collapse Plugin</span>
+    <button @click="showCollapse = !showCollapse" class="primary mb-sm">Toggle Advanced Options</button>
+    <div x-show="showCollapse" x-collapse>
+      <div style="background: var(--omph-bg); padding: 0.75rem; border-radius: var(--omph-radius); border: 1px solid var(--omph-border);">
+        Smoothly animated height calculation without CSS hacks.
+      </div>
+    </div>
+  </div>
+
+  <!-- x-mask -->
+  <div class="control-group">
+    <span class="control-group-title">Mask Plugin</span>
+    <span class="control-text full-width">Automatically formats input to a specific pattern.</span>
+    <input type="text" x-mask="99:99:99" placeholder="HH:MM:SS" style="font-family: monospace;" />
+  </div>
+
+  <!-- x-anchor -->
+  <div class="control-group">
+    <span class="control-group-title">Anchor Plugin</span>
+    <span class="control-text full-width">Floating UI positioning tethered to an element.</span>
+
+    <button x-ref="tetherBtn" @click="showPopover = !showPopover" class="info">Toggle Tooltip</button>
+
+    <div x-show="showPopover" x-anchor.bottom-start.offset.5="$refs.tetherBtn" class="popover" x-cloak>
+      Anchored exactly to the bottom-start of the button!
+    </div>
+  </div>
+
+  <!-- x-sort -->
+  <div class="control-group">
+    <span class="control-group-title">Sort Plugin</span>
+    <span class="control-text full-width">Drag and drop to reorder arrays cleanly.</span>
+
+    <ul x-sort="items" class="sortable-list">
+      <template x-for="item in items" :key="item">
+        <li x-sort:item="item" class="sortable-item">
+          <i class="ti ti-grip-vertical"></i>
+          <span x-text="item"></span>
+        </li>
+      </template>
+    </ul>
+  </div>
+
+  <!-- x-intersect -->
+  <div class="control-group">
+    <span class="control-group-title">Intersect Plugin</span>
+    <div style="height: 100px; overflow-y: auto; background: var(--omph-bg); border: 1px solid var(--omph-border); padding: 0.5rem; border-radius: var(--omph-radius);">
+      <div style="height: 200px;">Scroll down...</div>
+      <div x-intersect:enter="$el.style.color = 'var(--omph-success)'"
+           x-intersect:leave="$el.style.color = ''"
+           style="font-weight: bold; transition: color 0.5s;">
+        I change color when scrolled into view!
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

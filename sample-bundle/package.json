@@ -42,16 +42,6 @@
         }
       },
       {
-        "file": "controls_alpine.html",
-        "name": "controls-alpine",
-        "title": "Control Panel Alpine",
-        "workspace": "Controls",
-        "size": {
-          "width": 4,
-          "height": 7
-        }
-      },
-      {
         "file": "controls_three.html",
         "name": "controls-three",
         "title": "Form Persistence Test",
@@ -105,6 +95,26 @@
         "maxSize": {
           "width": 4,
           "height": 6
+        }
+      },
+      {
+        "name": "controls-alpine",
+        "title": "Alpine Core",
+        "file": "alpine/controls_alpine.html",
+        "workspace": "Alpine",
+        "size": {
+          "width": 4,
+          "height": 7
+        }
+      },
+      {
+        "name": "alpine-plugins",
+        "title": "Alpine Plugins",
+        "file": "alpine/alpine_plugins.html",
+        "workspace": "Alpine",
+        "size": {
+          "width": 5,
+          "height": 10
         }
       }
     ],

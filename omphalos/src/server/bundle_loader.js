@@ -74,8 +74,82 @@ function assetError(manifest, file, assetType) {
  * code needed to allow the asset to connect to the back end and initialize its
  * API. */
 function assetTemplate(dom, manifest, asset, assetType) {
-  const content = dom.window.document.createElement('content');
-  content.innerHTML = `
+  // A flag to control whether or not we attempt to automatically inject
+  // Alpine.js and its plugins.
+  //
+  // This is here so that in the future when we extend this to allow the bundle
+  // manifest to know this asset wants to be using things or not (or be auto),
+  // we are ready to go.
+  const autoDetectAlpine = true;
+
+  // Tracks whether or not Alpine is needed, and the plugins we want.
+  let needsAlpine = false;
+  const requiredPlugins = new Set();
+
+  // Are we trying to auto-detect Alpine and plugins?
+  //
+  // Specificaly saying yes to Alpine always injects it. Giving a list of Alpine
+  // plugins always includes those. When Alpine is turned off for an asset, this
+  // never runs. Otherwise, this runs to auto detect.
+  //
+  // This gives the bundle author the ability to either free-ball it, or specify
+  // specifically that they want it.
+  if (autoDetectAlpine === true) {
+    // A mapping between attributes that we look for, and the name of a plugin
+    // file that we want to load.
+    const alpinePluginsMap = {
+      'x-anchor': 'anchor',
+      'x-collapse': 'collapse',
+      'x-intersect': 'intersect',
+      'x-mask': 'mask',
+      'x-sort': 'sort'
+    };
+
+    // Using TreeWalker, we want to traverse the parsed DOM to look for nodes
+    // that have plugin attributes we care about.
+    //
+    // The argument here uses NodeFilter.SHOW_ELEMENT to ensure that we skip
+    // over the text/comment nodes, except that linkedom doesn't support that,
+    // so we just inline the value.
+    const walker = dom.window.document.createTreeWalker(
+      dom.window.document.documentElement,
+      1 // dom.window.NodeFilter.SHOW_ELEMENT
+    );
+
+    let currentNode = walker.currentNode;
+    while (currentNode !== null) {
+      if (currentNode.attributes.length > 0) {
+        // Iterate over all of the attributes of this node.
+        for (const attr of Array.from(currentNode.attributes)) {
+          const name = attr.name;
+
+          // These attributes track that a DOM element is supposed to be an
+          // Alpine component; this indicates we need Alpine.
+          if (name === 'x-data' || name === 'data-x-data') {
+            needsAlpine = true;
+            continue;
+          }
+
+          // Scan for plugins by checking to see if there is an attribute that
+          // matches or starts with the attribute for this element.
+          //
+          // When we find one, we know that we need that particular plugin; this
+          // is also an implicit need for Alpine.
+          for (const [prefix, plugin] of Object.entries(alpinePluginsMap)) {
+            if (name === prefix || name.startsWith(`${prefix}.`) === true || name.startsWith(`${prefix}:`) === true) {
+              requiredPlugins.add(plugin);
+              needsAlpine = true;
+            }
+          }
+        }
+      }
+      currentNode = walker.nextNode();
+    }
+  }
+
+  // Build the entire injection string in memory first to avoid triggering
+  // multiple DOM parses when assigning to innerHTML.
+  let injectionHtml = `
     <link rel="stylesheet" type="text/css" href="/defaults/css/${assetType}s.css" >
     <script src="/socket.io/socket.io.js"></script>
     <script src="/omphalos-api.js"></script>
@@ -84,14 +158,28 @@ function assetTemplate(dom, manifest, asset, assetType) {
     </script>
   `;
 
-  // If the document contains any elements declaring an Alpine component,
-  // automatically inject the Alpine library.
-  if (dom.window.document.querySelector('[x-data], [data-x-data]') !== null) {
-    content.innerHTML += `
+  // If we need Alpine, then we need to inject Alpine and any other supporting
+  // code for it.
+  if (needsAlpine === true) {
+    // Generate tags for the list of required plugins; these need to be added
+    // before Alpine. This can be an empty list.
+    let pluginScripts = '';
+    for (const plugin of requiredPlugins) {
+      pluginScripts += `<script defer src="/alpine/plugins/${plugin}.js"></script>\n      `;
+    }
+
+    // We want the style that we need for Alpine, then the plugin scripts,
+    // and then the Alpine script itself.
+    injectionHtml += `
       <style>[x-cloak] { display: none !important; }</style>
-      <script defer src="/alpine/alpine.js"></script>
+      ${pluginScripts}<script defer src="/alpine/alpine.js"></script>
     `;
   }
+
+  // Create a temporary element and put our HTML into it, so that it gets
+  // parsed.
+  const content = dom.window.document.createElement('content');
+  content.innerHTML = injectionHtml;
 
   // Add the children of the element that we created to the start of the head
   // element in the page when we serve it.
