@@ -10,6 +10,8 @@ import { DEFAULT_PANEL_PATH, DEFAULT_GRAPHIC_PATH, DEFAULT_SOUND_PATH } from '@o
 
 import { getAudioTypeInfo } from '@odatnurd/omphalos-common/constants';
 
+import { validateUniqueness } from '@odatnurd/omphalos-common/schema';
+
 
 // =============================================================================
 
@@ -27,9 +29,23 @@ async function handleValidate({ bundlePath, manifest }) {
 
   // Come up with the paths that we need; they might not be set in the manifest
   // but there are defaults.
+  //
+  // This is needed because the CLI deals with the manifest as it appears on
+  // disk and does not use the hydration code in the schema file to backfill
+  // missing fields. We want to keep things as the user specified them for
+  // writing back to disk.
   const pPath = omph.panelPath ?? DEFAULT_PANEL_PATH;
   const gPath = omph.graphicPath ?? DEFAULT_GRAPHIC_PATH;
   const sPath = omph.soundPath ?? DEFAULT_SOUND_PATH;
+
+  // Work up a set of duplicate names for each of the item types so that we can
+  // flag them without re-implementing uniqueness checks in a variety of places.
+  const uniquenessErrors = validateUniqueness(manifest);
+  const duplicateNames = {
+    panel: new Set(uniquenessErrors.filter(e => e.itemType === 'panel').map(e => e.item)),
+    graphic: new Set(uniquenessErrors.filter(e => e.itemType === 'graphic').map(e => e.item)),
+    sound: new Set(uniquenessErrors.filter(e => e.itemType === 'sound').map(e => e.item))
+  };
 
   // We will collect every step of the validation into a single massive array.
   // This allows logDetails to perfectly align the badge columns across the
@@ -52,8 +68,7 @@ async function handleValidate({ bundlePath, manifest }) {
   // PANELS
   // ---------------------------------------------------------------------------
   validationLog.push('', { header: 'Panels' });
-  const panels = omph.panels || [];
-  const panelIds = new Set();
+  const panels = omph.panels ?? [];
 
   if (panels.length === 0) {
     validationLog.push('  (None)');
@@ -63,12 +78,11 @@ async function handleValidate({ bundlePath, manifest }) {
     const issues = [];
     let isError = false;
 
-    if (panelIds.has(p.name)) {
-      issues.push(`Duplicate panel identifier detected. Panel names must be unique.`);
+    if (duplicateNames.panel.has(p.name)) {
+      issues.push(`Duplicate panel name '${p.name}'. Panel names must be unique.`);
       isError = true;
       errorCount++;
     }
-    panelIds.add(p.name);
 
     const fullPath = join(bundlePath, pPath, p.file);
     if (jetpack.exists(fullPath) !== 'file') {
@@ -88,8 +102,7 @@ async function handleValidate({ bundlePath, manifest }) {
   // GRAPHICS
   // ---------------------------------------------------------------------------
   validationLog.push('', { header: 'Graphics' });
-  const graphics = omph.graphics || [];
-  const graphicIds = new Set();
+  const graphics = omph.graphics ?? [];
 
   if (graphics.length === 0) {
     validationLog.push('  (None)');
@@ -99,12 +112,11 @@ async function handleValidate({ bundlePath, manifest }) {
     const issues = [];
     let isError = false;
 
-    if (graphicIds.has(g.name)) {
-      issues.push(`Duplicate graphic identifier detected. Graphic names must be unique.`);
+    if (duplicateNames.graphic.has(g.name)) {
+      issues.push(`Duplicate graphic name '${g.name}'. Graphic names must be unique.`);
       isError = true;
       errorCount++;
     }
-    graphicIds.add(g.name);
 
     const fullPath = join(bundlePath, gPath, g.file);
     if (jetpack.exists(fullPath) !== 'file') {
@@ -124,8 +136,7 @@ async function handleValidate({ bundlePath, manifest }) {
   // SOUNDS
   // ---------------------------------------------------------------------------
   validationLog.push('', { header: 'Sounds' });
-  const sounds = omph.sounds || [];
-  const soundIds = new Set();
+  const sounds = omph.sounds ?? [];
 
   if (sounds.length === 0) {
     validationLog.push('  (None)');
@@ -136,12 +147,11 @@ async function handleValidate({ bundlePath, manifest }) {
     let isError = false;
     let isWarn = false;
 
-    if (soundIds.has(s.name)) {
-      issues.push(`Duplicate sound identifier detected. Sound names must be unique.`);
+    if (duplicateNames.sound.has(s.name)) {
+      issues.push(`Duplicate sound name '${s.name}'. Sound names must be unique.`);
       isError = true;
       errorCount++;
     }
-    soundIds.add(s.name);
 
     const fullPath = join(bundlePath, sPath, s.file);
 

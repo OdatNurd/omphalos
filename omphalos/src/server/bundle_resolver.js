@@ -7,7 +7,7 @@ import semver from 'semver';
 import AdmZip from 'adm-zip';
 
 import { SYSTEM_BUNDLE } from '@odatnurd/omphalos-common/constants';
-import { isValidBundle, hydrateManifest } from '@odatnurd/omphalos-common/schema';
+import { isValidBundle, hydrateManifest, validateUniqueness } from '@odatnurd/omphalos-common/schema';
 import { getBundlePaths, getPackedBundles } from '@odatnurd/omphalos-common/bundle';
 
 import { executeBundleOps, BUNDLE_OPS_FILE } from '#core/bundle_ops';
@@ -720,38 +720,12 @@ export function discoverBundles(appManifest) {
         // have no default.
         hydrateManifest(manifest);
 
-        // If there are any graphics, ensure that they all have a name field;
-        // use the file as a backup if there is not, and check for duplicates.
-        const graphics = manifest.omphalos.graphics;
-        const graphicNames = new Set();
-        for (const graphic of graphics) {
-          if (graphic.name === undefined) {
-            graphic.name = graphic.file;
-          }
-          if (graphicNames.has(graphic.name)) {
-            throw new Error(`bundle '${manifest.omphalos.name}' contains duplicate graphic name: '${graphic.name}'`);
-          }
-          graphicNames.add(graphic.name);
-        }
-
-        // Ensure that all panel names are unique.
-        const panels = manifest.omphalos.panels;
-        const panelNames = new Set();
-        for (const panel of panels) {
-          if (panelNames.has(panel.name)) {
-            throw new Error(`bundle '${manifest.omphalos.name}' contains duplicate panel name: '${panel.name}'`);
-          }
-          panelNames.add(panel.name);
-        }
-
-        // Ensure that all sound names are unique.
-        const sounds = manifest.omphalos.sounds;
-        const soundNames = new Set();
-        for (const sound of sounds) {
-          if (soundNames.has(sound.name)) {
-            throw new Error(`bundle '${manifest.omphalos.name}' contains duplicate sound name: '${sound.name}'`);
-          }
-          soundNames.add(sound.name);
+        // Validate semantic uniqueness. Throws on first error to abort load.
+        const uniquenessErrors = validateUniqueness(manifest);
+        if (uniquenessErrors.length > 0) {
+          throw new Error(
+            `bundle '${manifest.omphalos.name}' has ${uniquenessErrors.map(e => e.message).join('; ')}`
+          );
         }
 
         // Save it now.

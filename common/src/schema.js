@@ -249,11 +249,83 @@ export function hydrateManifest(manifest) {
     panel.workspace ??= DEFAULT_PANEL_WORKSPACE;
   }
 
+  // Graphics without an explicit name default to the file path.
+  for (const graphic of omph.graphics) {
+    graphic.name ??= graphic.file;
+  }
+
   // Backfill all of the optional fields on sounds as well.
   for (const sound of omph.sounds) {
     sound.volume ??= DEFAULT_SOUND_VOLUME;
     sound.pan ??= DEFAULT_SOUND_PAN;
   }
+}
+
+
+// =============================================================================
+
+
+/* Check that all items in a list have unique values for a given field.
+ *
+ * Items without the field are skipped (undefined is not treated as a value).
+ * The return is an array of objects for each duplicate:
+ *   { item, field, itemType, message }
+ *
+ * This needs to be called after hydrateManifest because graphic names default
+ * to the file path, and we need to see what that value is so we can track the
+ * uniqueness properly. */
+function checkUnique(list, field, itemType) {
+  const errors = [];
+  const seen = new Map();
+
+  // Loop over all items in the list. We coaslesce to an empty list here because
+  // this might be called from somewhere that didn't fully hydrate (like the
+  // CLI), in which case the list of assets might not be present.
+  for (const item of list ?? []) {
+    // If there's no value, nothing to test.
+    const value = item[field];
+    if (value === undefined) {
+      continue;
+    }
+
+    // If the tracking map already contains this item, this is an error.
+    if (seen.has(value) === true) {
+      errors.push({
+        item: value,
+        field,
+        itemType,
+        message: `Duplicate ${itemType} name '${value}'`
+      });
+    } else {
+      seen.set(value, item);
+    }
+  }
+
+  return errors;
+}
+
+
+// =============================================================================
+
+
+/* Validate that all panels, graphics, and sounds have unique names.
+ *
+ * Items that do not specify a name are skipped. For graphics, names default
+ * to the file path — this must be called after hydrateManifest so that
+ * graphic.name is already populated.
+ *
+ * Returns an array of uniqueness errors. Empty array means the manifest is
+ * unique. The caller decides whether to throw or accumulate into a display
+ * report.
+ *
+ * @param {object} manifest - A manifest that has already been hydrated.
+ */
+export function validateUniqueness(manifest) {
+  const errors = [];
+  errors.push(...checkUnique(manifest.omphalos.panels, 'name', 'panel'));
+  errors.push(...checkUnique(manifest.omphalos.graphics, 'name', 'graphic'));
+  errors.push(...checkUnique(manifest.omphalos.sounds, 'name', 'sound'));
+  return errors;
 }
 
 
