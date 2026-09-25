@@ -4,7 +4,6 @@ import { logger } from '#core/logger';
 import { SYSTEM_BUNDLE,
          MSG_STORAGE_UPDATE, MSG_GLOBAL_STORAGE_UPDATE,  MSG_TRIGGER_SOUND,
          EVENT_PEER_CONNECTED, EVENT_PEER_DISCONNECTED,
-         DEFAULT_SOUND_VOLUME, DEFAULT_SOUND_PAN,
          getAudioTypeInfo
        } from '@odatnurd/omphalos-common/constants';
 
@@ -544,8 +543,8 @@ async function loadBundleExtension(omphalos, manifest, bundleName, bundles) {
 
         const overrides = getValue(target, `__sys_audio:${target}:${soundName}`, {});
         return {
-          volume: overrides.volume ?? soundDef.volume ?? DEFAULT_SOUND_VOLUME,
-          pan: overrides.pan ?? soundDef.pan ?? DEFAULT_SOUND_PAN
+          volume: overrides.volume ?? soundDef.volume,
+          pan: overrides.pan ?? soundDef.pan
         };
       },
 

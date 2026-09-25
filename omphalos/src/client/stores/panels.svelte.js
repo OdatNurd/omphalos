@@ -1,7 +1,5 @@
 import { connections } from '$stores/connections.svelte.js'
 
-import { DEFAULT_PANEL_LOCK } from '@odatnurd/omphalos-common/constants';
-
 // =============================================================================
 
 
@@ -34,7 +32,7 @@ function rawPanels(workspace) {
         workspace: panel.workspace,
         content: panel.file,
         name: panel.name,
-        locked: panel.locked ?? DEFAULT_PANEL_LOCK,
+        locked: panel.locked,
 
         width: panel.size.width,
         height: panel.size.height,

@@ -6,12 +6,8 @@ import semver from 'semver';
 
 import AdmZip from 'adm-zip';
 
-import { SYSTEM_BUNDLE,
-         DEFAULT_PANEL_PATH, DEFAULT_GRAPHIC_PATH, DEFAULT_SOUND_PATH,
-         DEFAULT_PANEL_WORKSPACE,
-         DEFAULT_SOUND_VOLUME, DEFAULT_SOUND_PAN
-       } from '@odatnurd/omphalos-common/constants';
-import { isValidBundle } from '@odatnurd/omphalos-common/schema';
+import { SYSTEM_BUNDLE } from '@odatnurd/omphalos-common/constants';
+import { isValidBundle, hydrateManifest } from '@odatnurd/omphalos-common/schema';
 import { getBundlePaths, getPackedBundles } from '@odatnurd/omphalos-common/bundle';
 
 import { executeBundleOps, BUNDLE_OPS_FILE } from '#core/bundle_ops';
@@ -718,16 +714,15 @@ export function discoverBundles(appManifest) {
         // from this bundle
         manifest.omphalos.location = thisBundle;
 
-        // Ensure that the panel path and the graphic path are set, even if
-        // they are not in the manifest. There are specific default values if
-        // they are not present.
-        manifest.omphalos.panelPath ??= DEFAULT_PANEL_PATH;
-        manifest.omphalos.graphicPath ??= DEFAULT_GRAPHIC_PATH;
-        manifest.omphalos.soundPath ??= DEFAULT_SOUND_PATH;
+        // Hydrate all optional fields with their default values. After this
+        // call, server code can read any optional field without having to first
+        // test if they are present, except for fields that are optional and
+        // have no default.
+        hydrateManifest(manifest);
 
-        // If there any graphics, ensure that they all have a name field; use
-        // the file as a backup if there is not.
-        const graphics = manifest.omphalos.graphics ?? [];
+        // If there are any graphics, ensure that they all have a name field;
+        // use the file as a backup if there is not, and check for duplicates.
+        const graphics = manifest.omphalos.graphics;
         const graphicNames = new Set();
         for (const graphic of graphics) {
           if (graphic.name === undefined) {
@@ -739,36 +734,24 @@ export function discoverBundles(appManifest) {
           graphicNames.add(graphic.name);
         }
 
-        // If there are any panels, ensure that they all have a workspace field;
-        // there is a default workspace applied to everything that doesn't have
-        // an explicit workspace set.
-        const panels = manifest.omphalos.panels ?? [];
+        // Ensure that all panel names are unique.
+        const panels = manifest.omphalos.panels;
         const panelNames = new Set();
         for (const panel of panels) {
           if (panelNames.has(panel.name)) {
             throw new Error(`bundle '${manifest.omphalos.name}' contains duplicate panel name: '${panel.name}'`);
           }
           panelNames.add(panel.name);
-          if (panel.workspace === undefined) {
-            panel.workspace = DEFAULT_PANEL_WORKSPACE;
-          }
         }
 
-        // Ensure that all sounds have default values for volume and pan, even
-        // if the manifest does not provide them.
-        const sounds = manifest.omphalos.sounds ?? [];
+        // Ensure that all sound names are unique.
+        const sounds = manifest.omphalos.sounds;
         const soundNames = new Set();
         for (const sound of sounds) {
           if (soundNames.has(sound.name)) {
             throw new Error(`bundle '${manifest.omphalos.name}' contains duplicate sound name: '${sound.name}'`);
           }
           soundNames.add(sound.name);
-          if (sound.volume === undefined) {
-            sound.volume = DEFAULT_SOUND_VOLUME;
-          }
-          if (sound.pan === undefined) {
-            sound.pan = DEFAULT_SOUND_PAN;
-          }
         }
 
         // Save it now.

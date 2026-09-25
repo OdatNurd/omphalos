@@ -1,6 +1,12 @@
 import * as joker from '@axel669/joker';
 import semver from 'semver';
 
+import {
+  DEFAULT_PANEL_PATH, DEFAULT_GRAPHIC_PATH, DEFAULT_SOUND_PATH,
+  DEFAULT_PANEL_LOCK, DEFAULT_PANEL_FULLBLEED, DEFAULT_PANEL_WORKSPACE,
+  DEFAULT_SOUND_VOLUME, DEFAULT_SOUND_PAN
+} from './constants.js';
+
 
 // =============================================================================
 
@@ -203,6 +209,52 @@ export const maskSound = joker.mask({ root: soundItem });
 export const isValidAssetId = joker.validator({
   root: "assetid"
 })
+
+
+// =============================================================================
+
+
+/* Backfill all optional manifest fields with their default values by populating
+ * all optional keys that have well known defaults with those defaults. Keys
+ * that are optional but have no defaults, such as the panel min and max sizes,
+ * are not touched by this.
+ *
+ * After hydration, server code can read any optional field without having to
+ * first check that it is present.
+ *
+ * IMPORTANT: Call this only on in-memory manifests during server loading.
+ *            Do NOT call from CLI commands or create-bundle — they work with
+ *            raw manifests on disk and must preserve the user's original
+ *            structure.
+ *
+ * The passed in manifest is modified in place. */
+export function hydrateManifest(manifest) {
+  // Alias the Omphalos object
+  const omph = manifest.omphalos;
+
+  // Update the bundle level defauls; the list of dependencies, and the default
+  // locations for external assets.
+  omph.deps ??= {};
+  omph.panelPath ??= DEFAULT_PANEL_PATH;
+  omph.panels ??= [];
+  omph.graphicPath ??= DEFAULT_GRAPHIC_PATH;
+  omph.graphics ??= [];
+  omph.soundPath ??= DEFAULT_SOUND_PATH;
+  omph.sounds ??= [];
+
+  // On a panel by panel basis, backfill all of the optional attributes.
+  for (const panel of omph.panels) {
+    panel.locked ??= DEFAULT_PANEL_LOCK;
+    panel.fullbleed ??= DEFAULT_PANEL_FULLBLEED;
+    panel.workspace ??= DEFAULT_PANEL_WORKSPACE;
+  }
+
+  // Backfill all of the optional fields on sounds as well.
+  for (const sound of omph.sounds) {
+    sound.volume ??= DEFAULT_SOUND_VOLUME;
+    sound.pan ??= DEFAULT_SOUND_PAN;
+  }
+}
 
 
 // =============================================================================
