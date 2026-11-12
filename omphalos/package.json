@@ -31,7 +31,7 @@
   },
   "dependencies": {
     "@axel669/event-bridge": "^1.0.2",
-    "@axel669/joker": "^0.3.6",
+    "@axel669/joker": "^0.4.0",
     "adm-zip": "^0.6.0",
     "compression": "^1.8.1",
     "convict": "^6.2.5",

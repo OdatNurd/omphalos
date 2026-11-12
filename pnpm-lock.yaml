@@ -179,8 +179,8 @@ importers:
   cli:
     dependencies:
       '@axel669/joker':
-        specifier: ^0.3.2
-        version: 0.3.6
+        specifier: ^0.4.0
+        version: 0.4.0
       acorn:
         specifier: ^8.11.3
         version: 8.17.0
@@ -219,8 +219,8 @@ importers:
   common:
     devDependencies:
       '@axel669/joker':
-        specifier: ^0.3.2
-        version: 0.3.6
+        specifier: ^0.4.0
+        version: 0.4.0
       fs-jetpack:
         specifier: ^5.1.0
         version: 5.1.0
@@ -275,8 +275,8 @@ importers:
         specifier: ^1.0.2
         version: 1.0.2
       '@axel669/joker':
-        specifier: ^0.3.6
-        version: 0.3.6
+        specifier: ^0.4.0
+        version: 0.4.0
       adm-zip:
         specifier: ^0.6.0
         version: 0.6.0
@@ -534,8 +534,8 @@ packages:
   '@axel669/event-bridge@1.0.2':
     resolution: {integrity: sha512-xTnGEjDst6xL4js5ZWsSTHPBL2E0C+umPhRKMYDuH0EaZuCLa5SJyLj5WVX9Y575D9dkEOI8F1B9qCvAWFN1XA==}
 
-  '@axel669/joker@0.3.6':
-    resolution: {integrity: sha512-YzzcutoDA6wiJFUx8Sy0sHan1xCn1LjleUL3wQ4jRnZhwK4ynyJRod9+KklWJSm3lbeHICqjKU8l4hiI2846PQ==}
+  '@axel669/joker@0.4.0':
+    resolution: {integrity: sha512-nj3AQ+6bVmkcSzdjg/hFNbxorjPwViHLuS91Yd9ei590XuJhFHor009iquO8iK/P6C2a7CIGYNQA1UnEbvta6Q==}
     hasBin: true
 
   '@axel669/rollup-copy-static@0.2.0':
@@ -5170,7 +5170,7 @@ snapshots:
 
   '@axel669/event-bridge@1.0.2': {}
 
-  '@axel669/joker@0.3.6':
+  '@axel669/joker@0.4.0':
     dependencies:
       fast-glob: 3.3.3
       fs-jetpack: 5.1.0

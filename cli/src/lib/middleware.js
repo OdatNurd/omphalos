@@ -33,7 +33,7 @@ const templatePath = join(__dirname, basename(__dirname) === 'bin' ? '..' : '../
  * write. */
 export function saveManifest(manifestPath, manifest) {
   const valid = isValidBundle(manifest);
-  if (valid !== true) {
+  if (valid.length !== 0) {
     throw new Error(`refusing to save corrupted manifest:\n` + valid.map(e => `  - ${e.message}`).join('\n'));
   }
 
@@ -62,7 +62,7 @@ export function loadManifestMiddleware(argv) {
   // Load and validate manifest; this does just the main package.json part
   const manifest = jetpack.read(packageJsonPath, 'json');
   const validPkg = isValidBundle(manifest);
-  if (validPkg !== true) {
+  if (validPkg.length !== 0) {
     log.error(`Invalid bundle manifest in ${absoluteBundlePath}:`);
     log.error(validPkg.map(e => `  - ${e.message}`).join('\n'));
     process.exit(1);

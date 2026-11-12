@@ -22,7 +22,7 @@
     "./schema": "./src/schema.js"
   },
   "devDependencies": {
-    "@axel669/joker": "^0.3.2",
+    "@axel669/joker": "^0.4.0",
     "fs-jetpack": "^5.1.0",
     "semver": "^7.3.8"
   }

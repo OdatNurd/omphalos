@@ -230,7 +230,7 @@ export function setupSocketIO(io, bundles) {
     // with this connection because it's violating protocol.
     const authInfo = socket.handshake.auth;
     const validAuth = validSocketAuth(authInfo);
-    if (validAuth !== true) {
+    if (validAuth.length !== 0) {
       log.error(`invalid auth (socket.id=${socket.id}): ${validAuth.map(e => e.message).join(', ')}`)
       return
     }

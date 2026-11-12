@@ -366,7 +366,7 @@ export function defaultBundleManifest(pkgName, bundleName, version, omphalosRang
 
   // Verify that our manifest is currently valid.
   const validBundle = isValidBundle(manifest);
-  if (validBundle !== true){
+  if (validBundle.length !== 0){
     throw new Error(validBundle.map(e => e.message).join(', '))
   }
 
@@ -393,7 +393,7 @@ export function defaultPanelAsset(name, file, title, size, options = {}) {
 
   // Verify that the object is valid.
   const valid = isValidPanel(panel);
-  if (valid !== true) {
+  if (valid.length !== 0) {
     throw new Error(valid.map(e => e.message).join(', '));
   }
 
@@ -423,7 +423,7 @@ export function defaultGraphicAsset(name, file, size, options = {}) {
 
   // Verify that the object is valid.
   const valid = isValidGraphic(graphic);
-  if (valid !== true) {
+  if (valid.length !== 0) {
     throw new Error(valid.map(e => e.message).join(', '));
   }
 
@@ -453,7 +453,7 @@ export function defaultSoundAsset(name, file, options = {}) {
 
   // Verify that the object is valid.
   const valid = isValidSound(sound);
-  if (valid !== true) {
+  if (valid.length !== 0) {
     throw new Error(valid.map(e => e.message).join(', '));
   }
 

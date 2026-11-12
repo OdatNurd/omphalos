@@ -73,7 +73,7 @@ export const validateSemamticVersion = value => {
 export const validateAssetIdentifier = value => {
   const valid = isValidAssetId(value);
 
-  if (valid !== true) {
+  if (valid.length !== 0) {
     throw new Error(`not a valid asset identifier`);
   }
 

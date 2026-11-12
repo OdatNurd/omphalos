@@ -95,7 +95,7 @@ async function getConfiguration() {
         if (trimmed.length === 0) {
           return 'Bundle name cannot be empty.';
         }
-        if (isValidAssetId(trimmed) !== true) {
+        if (isValidAssetId(trimmed).length !== 0) {
           return 'Bundle Name contains invalid characters';
         }
         if (fs.existsSync(trimmed) === true) {

@@ -656,7 +656,7 @@ export function discoverBundles(appManifest) {
       // In order to be a valid bundle, the manifest needs to have the required
       // extra application specific keys.
       const validBundle = isValidBundle(manifest);
-      if (validBundle !== true){
+      if (validBundle.length !== 0){
         throw new Error(validBundle.map(e => e.message).join(', '))
       }
 
