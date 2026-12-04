@@ -1,6 +1,6 @@
 {
   "name": "@odatnurd/sample-bundle",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
     "bundle": "omphalos bundle",
@@ -9,7 +9,7 @@
   },
   "omphalos": {
     "name": "sample-bundle",
-    "compatibleRange": "~0.1.0",
+    "compatibleRange": "~0.2.0",
     "includeFiles": [
       "images"
     ],

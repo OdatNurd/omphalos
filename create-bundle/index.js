@@ -24,7 +24,7 @@ function getTargetOmphalosVersion() {
   const manifest = join(dirname(fileURLToPath(import.meta.url)), 'package.json');
   const packageJson = JSON.parse(fs.readFileSync(manifest, 'utf8'));
 
-  return `~${packageJson.version ?? '0.1.0'}`;
+  return `~${packageJson.version ?? '0.2.0'}`;
 }
 
 

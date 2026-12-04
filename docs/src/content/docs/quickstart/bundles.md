@@ -84,7 +84,7 @@ version of the application is required for the bundle to operate:
   "name": "my-bundle-name",
   "version": "1.0.0",
   "omphalos": {
-    "compatibleRange": "~0.0.1"
+    "compatibleRange": "~0.2.0"
   }
 }
 ```
@@ -93,9 +93,9 @@ At this point, if you quit and restart Omphalos, the logs should show you that
 your bundle was found and loaded without errors:
 
 ```bash title='Sample Application Startup'
-2022-12-23 11:54:53.746 [info] core: --------------------------------
-2022-12-23 11:54:53.751 [info] core: omphalos version 0.0.1 launching
-2022-12-23 11:54:53.751 [info] core: --------------------------------
+2022-12-23 11:54:53.746 [info] core: ------------------------------------
+2022-12-23 11:54:53.751 [info] core: omphalos-app version 0.2.0 launching
+2022-12-23 11:54:53.751 [info] core: ------------------------------------
 2022-12-23 11:54:53.753 [info] core: no extra CORS origin added
 2022-12-23 11:54:53.755 [info] resolver: scanning all bundle folders for installed bundles
 2022-12-23 11:54:53.756 [info] resolver: found 1 potential bundle(s)

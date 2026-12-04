@@ -1,10 +1,10 @@
 {
   "name": "omphalos-system",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "omphalos": {
     "name": "omphalos-system",
-    "compatibleRange": "~0.1.0",
+    "compatibleRange": "~0.2.0",
     "graphics": [
       {
         "file": "sound_board.html",

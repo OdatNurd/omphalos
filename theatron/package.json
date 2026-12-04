@@ -1,11 +1,11 @@
 {
   "name": "theatron",
-  "version": "1.0.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "omphalos": {
     "name": "theatron",
-    "compatibleRange": "~0.1.0",
+    "compatibleRange": "~0.2.0",
     "extension": "extension.js",
     "panels": [
       {

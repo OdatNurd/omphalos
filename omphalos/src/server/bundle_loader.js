@@ -632,7 +632,7 @@ async function loadBundle(omphalos, manifest, bundles) {
 
   // Alias the name of the bundle for simplicity.
   const bundleName = manifest.omphalos.name;
-  log.info(`loading bundle ${bundleName}`);
+  log.info(`loading bundle ${bundleName} v${manifest.version}`);
 
   // console.dir(manifest, { depth: null });
 
