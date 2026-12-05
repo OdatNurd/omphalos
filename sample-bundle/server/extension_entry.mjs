@@ -86,6 +86,21 @@ export function main(omphalos) {
     res.sendFile(imagePath);
   });
 
+  // A simple JSON route that can be fetched from a panel with the client side
+  // omphalos.fetch() helper; the fetch is relative to the bundle base, so the
+  // actual URL that gets requested is /bundles/sample-bundle/help/commands.
+  router.get('/help/commands', (req, res) => {
+    res.json({
+      success: true,
+      data: {
+        commands: [
+          { name: 'click', description: 'Raise a click event in this bundle' },
+          { name: 'clack', description: 'Raise a clack event in this bundle' }
+        ]
+      }
+    });
+  });
+
   // By passing this router to omphalos.mount(), the Omphalos loader will
   // automatically prefix the path with `/bundles/sample-bundle`.
   //

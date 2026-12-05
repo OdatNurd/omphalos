@@ -396,8 +396,13 @@ async function loadBundleExtension(omphalos, manifest, bundleName, bundles) {
     log: logger(bundleName),
     bundle: structuredClone(manifest),
 
-    // Mount a router scoped to this bundle's base URL.
-    mount: router => omphalos.mount(`/bundles/${bundleName}`, router),
+    // Mount a router scoped to this bundle's base URL; the prefix is not
+    // something the extension code supplies or can override, which is why the
+    // bundle side of the API only takes the router itself.
+    mount: router => {
+      assert(router !== undefined, 'no router provided to mount');
+      omphalos.mount(`/bundles/${bundleName}`, router);
+    },
 
     // The event bus for this specific extension instance.
     event: {

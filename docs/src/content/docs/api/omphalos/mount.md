@@ -14,10 +14,24 @@ function omphalos.mount(router)
 [[macro api/serverOnly]]
 
 
-Mount a router created by [[omphalos.createRouter()]] into the underlying
-application.
+Mount an [express router][1] created by [[omphalos.createRouter()]] into the
+underlying application so that it can respond to requests from panels and
+graphics.
 
-Custom routers are mounted in the order that extensions are loaded.
+All mounted routers automatically mount under a path that makes then unique to
+your bundle, `/bundles/<bundle-name>`; thus, any routes exposed by the router
+have this prefix automatically.
+
+From a panel or a graphic the route is normally fetched with
+[[omphalos.fetch()]], which adds the bundle portion of the URL for you:
+
+```js title="Fetch a mounted route"
+  const data = await omphalos.fetch('/help/commands').then(response => response.json());
+```
+
+Custom routers are mounted in the order that extensions are loaded, and calling
+`omphalos.mount()` more than once adds more routers rather than replacing the
+earlier ones.
 
 Example:
 

@@ -148,12 +148,17 @@ function makeTemplateAPIObject(app, io) {
     createRouter: options => express.Router(options),
 
     // Mount a router created by createRouter() into the application.
+    //
+    // This is the internal form of the call; the bundle loader replaces this
+    // with a version that always hands us the bundle's own prefix as the path,
+    // so extension code only ever calls mount(router) and never gets to decide
+    // where its routes live.
+    //
+    // The path argument here exists purely so that the loader has something to
+    // pass the prefix through.
     mount: (path, router) => {
-      if (router !== undefined) {
-        app.use(path, router);
-      } else {
-        app.use(path);
-      }
+      assert(router !== undefined, 'no router provided to mount');
+      app.use(path, router);
     },
 
     // Build a import function that looks up symbols from the list of exported

@@ -303,6 +303,91 @@ export function __init_api(manifest, assetConfig, appConfig) {
 // =============================================================================
 
 
+/* Resolve a path that targets the web routes of a bundle into the full path
+ * that can actually be requested from the server.
+ *
+ * Any path that is already fully qualified are returned unchanged; this is the
+ * case for absolute URL's (such as `https://example.com/thing`) and for paths
+ * that already target the bundle route space ('/bundles/...').
+ *
+ * The bundle to target defaults to the bundle that contains the code that is
+ * running; pass a bundle name to target the routes of another bundle. */
+export function bundleUrl(path, bundleName) {
+  assert(path !== undefined && path !== null, 'no path provided');
+
+  // Absolute (and protocol relative) URL's are already fully qualified, so
+  // there is nothing for us to do here.
+  if (/^([a-z][a-z0-9+.\-]*:)?\/\//i.test(path) === true) {
+    return path;
+  }
+
+  // Ensure that the path is rooted at the server; this avoids having a relative
+  // path resolve against the URL of the page instead of the bundle, which would
+  // turn '/panels/help' into '/bundles/bundle/panels/help'.
+  const localPath = path.startsWith('/') ? path : `/${path}`;
+
+  // Paths that already point into the bundle route space are fully qualified as
+  // they are, so prefixing them again would be wrong.
+  if (localPath === '/bundles' || localPath.startsWith('/bundles/') === true) {
+    return localPath;
+  }
+
+  // The bundle to target is the one that was asked for, or the bundle that this
+  // asset belongs to. The system dashboard has no bundle base, so its paths are
+  // used as they were given.
+  const targetBundle = bundleName ?? bundle.omphalos.name;
+  if (targetBundle === constants.SYSTEM_DASHBOARD) {
+    return localPath;
+  }
+
+  return `/bundles/${targetBundle}${localPath === '/' ? '' : localPath}`;
+}
+
+
+// =============================================================================
+
+
+/* Fetch a URL from the web routes of a bundle; this is a thin wrapper around
+ * the browser fetch API that automatically prefixes the path with the base URL
+ * of the bundle (`/bundles/<bundle-name>`), so that code in a panel or a
+ * graphic does not need to know which bundle it is running as a part of.
+ *
+ * The path is always relative to the base of the bundle, so a route named
+ * `/help/commands` in a bundle is fetched with `fetch('/help/commands')`.
+ *
+ * The function is overloaded:
+ *   fetch(path)
+ *   fetch(path, options)
+ *   fetch(path, bundleName)
+ *   fetch(path, bundleName, options)
+ *
+ * If no bundle is given, the bundle that contains the calling asset is used;
+ * a bundle name may be given to fetch from another bundle. Any options that are
+ * given are passed to fetch as they are.
+ *
+ * The return value is the Response object from the underlying fetch, so this
+ * can be used exactly like a normal fetch call. */
+export function fetch(path, arg2, arg3) {
+  let targetBundle;
+  let options;
+
+  // The second argument is optional, but is either the name of a bundle to
+  // target or the options for the fetch; a string is always a bundle name.
+  if (typeof arg2 === 'string') {
+    targetBundle = arg2;
+    options = arg3;
+  } else {
+    options = arg2;
+  }
+
+  // Use the global fetch even though we shadow it with this function name.
+  return globalThis.fetch(bundleUrl(path, targetBundle), options);
+}
+
+
+// =============================================================================
+
+
 /* The playback engine that accepts playback options and uses the Web Audio API
  * to render audio nodes on the fly. This correctly supports volume, panning,
  * and audio sink devices, and connects/disconnects dynamically to prevent
