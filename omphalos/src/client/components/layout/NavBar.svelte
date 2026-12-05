@@ -127,7 +127,7 @@
   <div class="navbar-end">
     <div role="tablist" class="tabs tabs-border ml-4 h-full">
       <button role="tab" class="tab hover:text-white" aria-label="Auto Arrange Panels" onclick={() => window.dispatchEvent(new CustomEvent('dashboard:autoarrange'))}>
-        <div class="tooltip tooltip-bottom flex items-center h-full" data-tip="Auto Arrange Panels">
+        <div class="tooltip tooltip-left flex items-center h-full" data-tip="Auto Arrange Panels">
           <Icon name={'blocks'} size="1.5rem" />
         </div>
       </button>
@@ -135,26 +135,26 @@
       <div role="separator" class="w-[1px] h-8 bg-neutral-content/30 mx-2 self-center"></div>
 
       <Tab href="/graphics" label="Open Graphics Page">
-        <div class="tooltip tooltip-bottom flex items-center h-full" data-tip="Open Graphics Page">
+        <div class="tooltip tooltip-left flex items-center h-full" data-tip="Open Graphics Page">
           <Icon name={'stack-2'} size="1.5rem" />
         </div>
       </Tab>
 
       <Tab href="/mixer" label="Open Mixer Page">
-        <div class="tooltip tooltip-bottom flex items-center h-full" data-tip="Open Mixer Page">
+        <div class="tooltip tooltip-left flex items-center h-full" data-tip="Open Mixer Page">
           <Icon name={'headphones'} size="1.5rem" />
         </div>
       </Tab>
 
       <!-- No tab component here; this is an external link -->
       <a role="tab" target="_blank" rel="nofollow noreferrer" href={docUrl} class="tab" aria-label="Open Documentation Site">
-        <div class="tooltip tooltip-bottom flex items-center h-full" data-tip="Open Documentation Site">
+        <div class="tooltip tooltip-left flex items-center h-full" data-tip="Open Documentation Site">
           <Icon name={'book'} size="1.5rem" />
         </div>
       </a>
 
       <Tab href="/settings" label="Open Settings Page">
-        <div class="tooltip tooltip-bottom flex items-center h-full" data-tip="Open Settings Page">
+        <div class="tooltip tooltip-left flex items-center h-full" data-tip="Open Settings Page">
           <Icon name={'settings'} size="1.5rem" />
         </div>
       </Tab>

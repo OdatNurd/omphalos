@@ -37,7 +37,7 @@
   const workspaces = getWorkspaceList();
 </script>
 
-<div class="flex flex-col h-screen">
+<div class="flex flex-col h-full">
   <Toaster />
   <NavBar {workspaces} />
 

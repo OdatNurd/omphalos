@@ -13,6 +13,14 @@
  * point this at the actual file, but that makes this brittle, so... */
 @source inline("badge-info badge-error");
 
+/* The application is a fixed sized shell; the document itself never scrolls,
+ * only the areas inside of the shell that explicitly opt in to scrolling (such
+ * as the dashboard grid area). */
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
 /* Make the tooltips in Daisy actually work. */
 .tooltip::before {
   z-index: 1;
