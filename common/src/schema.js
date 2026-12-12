@@ -160,6 +160,13 @@ export const isValidBundle = joker.validator({
     // needed.
     "type": "module",
 
+    // A bundle can optionally specify that it has a version range for what
+    // versions of Node that it is compatible with. Omphalos can block such
+    // bundles from loading if their version is not specified.
+    "?engines": {
+      "?node": "semrange"
+    },
+
     // The package must have a valid Omphalos manifest object within it.
     "omphalos": omphalosManifest,
   }

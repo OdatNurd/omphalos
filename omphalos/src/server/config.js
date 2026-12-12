@@ -102,6 +102,16 @@ export const config = convict({
     default: ''
   },
 
+  // By default, Omphalos will refuse to run if the node version being used is
+  // older than its manifest version specifies. Turning this value on will allow
+  // the start to continue; a warning is generated in this case.
+  allowOutdatedEngine: {
+    doc: 'Allow Omphalos to start even if the version of node does not match the package manifest',
+    format: Boolean,
+    env: 'ALLOW_OUTDATED_ENGINE',
+    default: false
+  },
+
   // When in developer mode, extra controls and logs are present which are not
   // normally available. This is useful during development and possibly also for
   // more advanced users.
@@ -163,6 +173,16 @@ export const config = convict({
   // bundles to load other than the ones in the configuration area's bundle
   // folder, and a list of bundles to not load even if found.
   bundles: {
+    // This list names bundles that should be exempt from the runtime load check
+    // to verify that the verison of Node being used to run Omphalos satisfies
+    // the bundle engine requirement. Such bundles will load anyway, but with a
+    // warning banner.
+    ignoreNodeEngines: {
+      doc: 'Bundles whose node engine requirements should be ignored at startup',
+      format: Array,
+      default: [],
+      env: 'IGNORE_NODE_ENGINES'
+    },
     additional: {
       doc: 'A list of paths to bundles to load that are outside of the bundle directory',
       format: Array,

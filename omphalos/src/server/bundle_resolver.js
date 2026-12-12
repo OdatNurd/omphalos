@@ -562,6 +562,17 @@ function cleanupBundleCache(packedBundles) {
 export function discoverBundles(appManifest) {
   const configDir = config.get('configDir');
 
+  // Cache the list of bundles that should still be allowed to load even if they
+  // have a Node engine requirement that the currently used verison of node does
+  // not satisfy.
+  //
+  // This is done bundle by bundle and not all across the board to minimize the
+  // damage of user "bravery".
+  const ignoreNodeEngines = config.get('bundles.ignoreNodeEngines');
+
+  // Cache the current version of node for later.
+  const currentVersion = process.versions.node;
+
   // Get the list of bundle names that we should skip over loading; this holds
   // the names of bundles as defined from the name property in their manifest,
   // NOT their folder names.
@@ -692,6 +703,28 @@ export function discoverBundles(appManifest) {
       // bundle can't be loaded.
       if (semver.satisfies(appManifest.version, manifest.omphalos.compatibleRange) !== true) {
         throw new Error(`bundle ${manifest.omphalos.name} cannot run in this application version; requires ${manifest.omphalos.compatibleRange}`)
+      }
+
+      // If this bundle declares that it needs a specific engine version in
+      // order to run, check it to see if we should load.
+      //
+      // Generally, when there is not an engine match between the current node
+      // and the bundle, we don't load it. However the user can override this on
+      // a bundle by bundle basis.
+      if (manifest?.engines?.node !== undefined) {
+        log.info(`bundle ${manifest.omphalos.name} requires node ${manifest.engines.node}`);
+
+        // Check to see if we satisfy or not.
+        if (semver.satisfies(currentVersion, manifest.engines.node) === false) {
+          if (ignoreNodeEngines.indexOf(manifest.omphalos.name) !== -1) {
+            log.warn('=======================================================');
+            log.warn(`CAUTION: version ${currentVersion} does not satisfy the engine requirement for ${manifest.omphalos.name}; allowing load anyway`);
+            log.warn(`CAUTION: remove ${manifest.omphalos.name} from 'bundles.ignoreNodeEngines' to block loading`);
+            log.warn('=======================================================');
+          } else {
+            throw new Error(`bundle ${manifest.omphalos.name} requires node version ${manifest.engines.node}`)
+          }
+        }
       }
 
       // If this bundle already exists in the list of known bundles, then there

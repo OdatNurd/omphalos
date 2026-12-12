@@ -16,7 +16,10 @@ import { sendStaticTemplate } from '#core/static';
 import { Server } from 'socket.io';
 
 import { resolve } from 'path';
+
 import jetpack from 'fs-jetpack'
+import semver from 'semver';
+
 import express from 'express';
 import compression from 'compression';
 import http from 'http';
@@ -230,6 +233,32 @@ async function launchServer() {
   log.info(sep);
   log.info(startMsg);
   log.info(sep);
+
+  // Get the expected node engine from the package manifest; this could end up
+  // being undefined if there is not one.
+  //
+  // If there is not a declared version, the someone is pulling some
+  // shennanigans because we put one in there specifically to gate things.
+  const manifestVersion = manifest?.engines?.node;
+  if (manifestVersion === undefined) {
+    log.warn('CAUTION: The engines.node field has been removed from the package manifest');
+    log.warn("CAUTION: use the 'allowOutdatedEngine' setting if you need to disable the engine check");
+  } else {
+    const currentNode = process.versions.node;
+
+    // If the version in the manifest is not satisfied, then either display a
+    // warning and continue, or blow up, depending on the setting used.
+    if (semver.satisfies(currentNode, manifestVersion) === false) {
+      log.warn(`${manifest.name} requires node ${manifestVersion}, but current version is ${currentNode}`);
+      if (config.get('allowOutdatedEngine') === true) {
+        log.warn(`CAUTION: 'allowOutdatedEngine' is enabled; allowing boot anyway`);
+      }
+      else {
+        log.error(`refusing to launch due to incorrect/outdated node version`);
+        return;
+      }
+    }
+  }
 
   // The express application that houses the routes that we use to carry out
   // authentication with Twitch as well as serve user requests.

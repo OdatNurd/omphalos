@@ -7,6 +7,9 @@
     "contents": "omphalos list",
     "validate": "omphalos validate"
   },
+  "engines": {
+    "node": ">=24.x"
+  },
   "omphalos": {
     "name": "sample-bundle",
     "compatibleRange": "~0.2.0",
